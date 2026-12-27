@@ -2,7 +2,7 @@
 
 A subject-wise comparison of single-channel (Fpz-Cz) and dual-channel (Fpz-Cz + Pz-Oz) EEG for five-class sleep stage classification, with an interactive demo.
 
-**Live demo:** [open the app](PASTE-YOUR-APP-LINK-HERE)
+**Live demo:** [open the app](https://eeg-sleep-classifier.streamlit.app/)
 
 > Research demonstration only. Not a medical or diagnostic tool.
 
