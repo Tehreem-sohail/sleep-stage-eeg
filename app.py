@@ -4,6 +4,7 @@ from pathlib import Path
 import joblib
 import streamlit as st
 from design import night_view, page_css
+from hero import show_hero
 from pipeline import analyse
 
 HERE = Path(__file__).parent
@@ -11,7 +12,7 @@ DEMO = (HERE / "SC4011E0-PSG.edf", HERE / "SC4011EH-Hypnogram.edf")
 
 st.set_page_config(page_title="One channel or two?", page_icon="🌙", layout="wide")
 st.markdown(page_css(), unsafe_allow_html=True)
-st.title("Does reading sleep need a second EEG sensor?")
+st.title("Does a second EEG channel improve sleep staging?")
 st.markdown('<div class="lead">Watch one night scored by a sleep expert and by our two models. '
             "Research demonstration only, not a medical or diagnostic tool.</div>", unsafe_allow_html=True)
 
@@ -51,7 +52,7 @@ def run(psg_bytes, hyp_bytes, record_id):
                    for n, m in load_models().items()}
     return numbers, expert, predictions
 
-
+show_hero(DEMO)
 if st.button("Show the demo night", type="primary"):
     if all(p.exists() for p in DEMO):
         st.session_state.night = (DEMO[0].read_bytes(), DEMO[1].read_bytes(), "SC4011E0")
