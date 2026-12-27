@@ -10,7 +10,7 @@ from pipeline import analyse
 HERE = Path(__file__).parent
 DEMO = (HERE / "SC4011E0-PSG.edf", HERE / "SC4011EH-Hypnogram.edf")
 
-st.set_page_config(page_title="One channel or two?", page_icon="🌙", layout="wide")
+st.set_page_config(page_title="EEG Sleep Staging | Single vs Dual Channel", page_icon=str(HERE / "icon.png"), layout="wide")
 st.markdown(page_css(), unsafe_allow_html=True)
 st.title("Does a second EEG channel improve sleep staging?")
 st.markdown('<div class="lead">Watch one night scored by a sleep expert and by our two models. '
